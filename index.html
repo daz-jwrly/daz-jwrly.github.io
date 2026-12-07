@@ -106,6 +106,14 @@
   .scheda .collezione-nome{display:block;margin-top:6px}
   .scheda .prezzo{display:block;margin-top:6px;font-family:var(--sans);font-weight:400;font-size:.9rem;letter-spacing:.04em}
   @media (max-width:680px){ .scheda .nome{font-size:.98rem} .scheda .vedi{display:none} }
+  .voce{display:flex;flex-direction:column}
+  .ordina{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:11px 14px;background:var(--nero);color:var(--bianco);border:1px solid var(--nero);text-decoration:none;font-family:var(--sans);font-weight:300;text-transform:uppercase;letter-spacing:.18em;font-size:.66rem;transition:.2s}
+  .ordina:hover{background:var(--bianco);color:var(--nero)}
+  .ordina svg{width:15px;height:15px;flex:none}
+  .dettaglio .azioni svg{width:16px;height:16px;flex:none}
+  [hidden]{display:none !important}
+  .voce .ordina{margin-top:auto}
+  .voce .scheda{margin-bottom:12px}
   .nota-acquisto{text-align:center;margin-top:56px;color:var(--grigio);font-size:1.02rem}
 
   /* su richiesta */
@@ -165,7 +173,7 @@
   .dettaglio .prezzo{font-family:var(--sans);font-size:1.05rem;margin-bottom:20px}
   .dettaglio p{color:#3b3b3b;font-size:1.08rem}
   .dettaglio .azioni{display:flex;flex-direction:column;gap:10px;margin-top:26px}
-  .dettaglio .azioni a{text-align:center;padding:14px 20px;border:1px solid var(--nero);text-decoration:none;font-family:var(--sans);font-weight:300;text-transform:uppercase;letter-spacing:.18em;font-size:.68rem}
+  .dettaglio .azioni a{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px 20px;border:1px solid var(--nero);text-decoration:none;font-family:var(--sans);font-weight:300;text-transform:uppercase;letter-spacing:.18em;font-size:.68rem}
   .dettaglio .azioni a.pieno{background:var(--nero);color:var(--bianco)}
   .dettaglio .chiudi{position:fixed;top:16px;right:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:var(--bianco);border:1px solid var(--nero);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px -8px rgba(0,0,0,.4);color:var(--nero);padding:0}
   .dettaglio .chiudi svg{width:20px;height:20px}
@@ -243,7 +251,7 @@
         <button data-filtro="anelli" data-t="f.anelli">Anelli</button>
       </div>
       <div class="griglia" id="griglia"></div>
-      <p class="nota-acquisto" data-t="nota">Per acquistare un pezzo scrivici via email o su Instagram: ti rispondiamo con disponibilità e modalità di consegna.</p>
+      <p class="nota-acquisto" data-t="nota">Per acquistare un pezzo tocca «Ordina» e scrivici su WhatsApp, oppure via email o su Instagram: ti rispondiamo con disponibilità e modalità di consegna.</p>
     </div>
   </section>
 
@@ -337,7 +345,8 @@
       <div class="prezzo" id="d-prezzo"></div>
       <p id="d-testo"></p>
       <div class="azioni">
-        <a class="pieno" id="d-email" href="#" data-t="d.email">Chiedi disponibilità via email</a>
+        <a class="pieno" id="d-ordina" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span data-t="ordina">Ordina su WhatsApp</span></a>
+        <a id="d-email" href="#" data-t="d.email">Chiedi disponibilità via email</a>
         <a href="https://ig.me/m/daz.jwrly" target="_blank" rel="noopener" data-t="d.ig">Scrivici su Instagram</a>
       </div>
       <button class="torna" data-t="d.torna">← Torna ai gioielli</button>
@@ -450,7 +459,7 @@
       "pezzi.label": "I pezzi", "pezzi.h2": "Scegli il tuo.",
       "pezzi.p": "Ogni gioiello è fatto a mano, uno per uno: forme e sfumature possono variare leggermente. Tocca un pezzo per vederlo da vicino.",
       "f.tutti": "Tutti", "f.orecchini": "Orecchini", "f.collane": "Collane e ciondoli", "f.anelli": "Anelli",
-      "nota": "Per acquistare un pezzo scrivici via email o su Instagram: ti rispondiamo con disponibilità e modalità di consegna.",
+      "nota": "Per acquistare un pezzo tocca «Ordina» e scrivici su WhatsApp, oppure via email o su Instagram: ti rispondiamo con disponibilità e modalità di consegna.",
       "rich.label": "Su richiesta", "rich.h2": "Un pezzo pensato per te.",
       "rich.p": "Se cerchi un gioiello che dialoghi con ciò che già possiedi, un vestito che ami, una palette che ti rappresenta, possiamo progettarlo insieme. Scrivici e raccontaci la tua idea.",
       "rich.cta": "Scrivici", "rich.esempi": "Nelle foto, due lavori su richiesta: i colori scelti insieme, ancora prima della cottura, e orecchini coordinati al girocollo.", "rich.c1": "Prima della cottura: la palette scelta insieme", "rich.c2": "Orecchini e girocollo coordinati",
@@ -476,6 +485,8 @@
       "ig.cta": "Segui @daz.jwrly",
       "unico": "Pezzo unico",
       "footer": "© DAZ Jwrly · Gioielli artigianali fatti a mano",
+      "ordina": "Ordina su WhatsApp", "ordina.breve": "Ordina",
+      "wa.testo": (n, p) => "Ciao! Vorrei ordinare il pezzo «" + n + "» (" + p + "). È disponibile?",
       "vedi": "Vedi il pezzo", "da": "da",
       "collezione": c => "Collezione " + c,
       "d.email": "Chiedi disponibilità via email", "d.ig": "Scrivici su Instagram", "d.chiudi": "Chiudi", "d.torna": "← Torna ai gioielli",
@@ -500,7 +511,7 @@
       "pezzi.label": "The pieces", "pezzi.h2": "Choose yours.",
       "pezzi.p": "Every piece is handmade, one by one: shapes and shades may vary slightly. Tap a piece to see it up close.",
       "f.tutti": "All", "f.orecchini": "Earrings", "f.collane": "Necklaces & pendants", "f.anelli": "Rings",
-      "nota": "To buy a piece, write to us by email or on Instagram: we'll reply with availability and delivery options.",
+      "nota": "To buy a piece, tap “Order” and message us on WhatsApp, or write to us by email or on Instagram: we'll reply with availability and delivery options.",
       "rich.label": "Made to order", "rich.h2": "A piece designed for you.",
       "rich.p": "If you're looking for jewelry that speaks to what you already own, a dress you love, a palette that feels like you, we can design it together. Write to us and tell us your idea.",
       "rich.cta": "Write to us", "rich.esempi": "In the photos, two made-to-order pieces: colors chosen together, before baking, and earrings matched to a choker.", "rich.c1": "Before baking: a palette chosen together", "rich.c2": "Matching earrings and choker",
@@ -526,6 +537,8 @@
       "ig.cta": "Follow @daz.jwrly",
       "unico": "One of a kind",
       "footer": "© DAZ Jwrly · Handmade artisanal jewelry",
+      "ordina": "Order on WhatsApp", "ordina.breve": "Order",
+      "wa.testo": (n, p) => "Hello! I'd like to order the piece “" + n + "” (" + p + "). Is it available?",
       "vedi": "View piece", "da": "from",
       "collezione": c => c + " collection",
       "d.email": "Ask about availability by email", "d.ig": "Message us on Instagram", "d.chiudi": "Close", "d.torna": "← Back to the jewelry",
@@ -550,7 +563,7 @@
       "pezzi.label": "As peças", "pezzi.h2": "Escolha a sua.",
       "pezzi.p": "Cada joia é feita à mão, uma a uma: formas e tons podem variar levemente. Toque em uma peça para vê-la de perto.",
       "f.tutti": "Todas", "f.orecchini": "Brincos", "f.collane": "Colares e pingentes", "f.anelli": "Anéis",
-      "nota": "Para comprar uma peça, escreva para nós por e-mail ou no Instagram: respondemos com a disponibilidade e as formas de entrega.",
+      "nota": "Para comprar uma peça, toque em “Pedir” e fale conosco pelo WhatsApp, ou escreva por e-mail ou no Instagram: respondemos com a disponibilidade e as formas de entrega.",
       "rich.label": "Sob encomenda", "rich.h2": "Uma peça pensada para você.",
       "rich.p": "Se você procura uma joia que converse com o que já tem, um vestido que ama, uma paleta que te representa, podemos criá-la juntas. Escreva para nós e conte a sua ideia.",
       "rich.cta": "Escreva para nós", "rich.esempi": "Nas fotos, dois trabalhos sob encomenda: as cores escolhidas em conjunto, antes de ir ao forno, e brincos combinando com a gargantilha.", "rich.c1": "Antes do forno: a paleta escolhida em conjunto", "rich.c2": "Brincos e gargantilha combinando",
@@ -576,6 +589,8 @@
       "ig.cta": "Seguir @daz.jwrly",
       "unico": "Peça única",
       "footer": "© DAZ Jwrly · Joias artesanais feitas à mão",
+      "ordina": "Pedir pelo WhatsApp", "ordina.breve": "Pedir",
+      "wa.testo": (n, p) => "Olá! Gostaria de pedir a peça “" + n + "” (" + p + "). Está disponível?",
       "vedi": "Ver a peça", "da": "a partir de",
       "collezione": c => "Coleção " + c,
       "d.email": "Consultar disponibilidade por e-mail", "d.ig": "Fale conosco no Instagram", "d.chiudi": "Fechar", "d.torna": "← Voltar às joias",
@@ -601,23 +616,34 @@
     return LINGUE.includes(nav) ? nav : "it";
   }
 
+  /* Numero WhatsApp Business per gli ordini (solo cifre, con prefisso internazionale) */
+  const WHATSAPP = "393534437260";
+  const linkOrdine = p => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t("wa.testo")(p.nome[lingua], prezzo(p)));
+
   const griglia = document.getElementById("griglia");
   function disegnaGriglia() {
     griglia.innerHTML = "";
     prodotti.forEach((p, i) => {
+      const v = document.createElement("div");
+      v.className = "voce"; v.dataset.tipo = p.tipo;
       const b = document.createElement("button");
-      b.className = "scheda"; b.dataset.tipo = p.tipo;
+      b.className = "scheda";
       b.innerHTML = `<span class="foto"><img src="${p.foto}" alt="${p.nome[lingua]}" loading="lazy">${p.unico ? `<span class="unico">${t("unico")}</span>` : ""}<span class="vedi">${t("vedi")}</span></span>
         <span class="nome">${p.nome[lingua]}</span><span class="breve">${p.breve[lingua]}</span><span class="etichetta collezione-nome">${collezioni[p.collezione][lingua]}</span><span class="prezzo">${prezzo(p)}</span>`;
       b.addEventListener("click", () => apri(i));
-      griglia.appendChild(b);
+      const o = document.createElement("a");
+      o.className = "ordina"; o.href = linkOrdine(p); o.target = "_blank"; o.rel = "noopener";
+      o.setAttribute("aria-label", t("ordina") + ": " + p.nome[lingua]);
+      o.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span>${t("ordina.breve")}</span>`;
+      v.append(b, o);
+      griglia.appendChild(v);
     });
     applicaFiltro();
   }
 
   let filtro = "tutti";
   function applicaFiltro() {
-    document.querySelectorAll(".scheda").forEach(s => s.style.display = (filtro === "tutti" || s.dataset.tipo === filtro) ? "" : "none");
+    document.querySelectorAll(".voce").forEach(s => s.style.display = (filtro === "tutti" || s.dataset.tipo === filtro) ? "" : "none");
   }
   document.querySelectorAll(".filtri button").forEach(btn => btn.addEventListener("click", () => {
     document.querySelectorAll(".filtri button").forEach(x => x.classList.remove("attivo"));
@@ -652,6 +678,7 @@
     document.getElementById("d-prezzo").textContent = prezzo(p);
     document.getElementById("d-unico").hidden = !p.unico;
     document.getElementById("d-testo").textContent = p.testo[lingua];
+    document.getElementById("d-ordina").href = linkOrdine(p);
     document.getElementById("d-email").href = "mailto:daz.jwrly@gmail.com?subject=" + encodeURIComponent(t("mail.oggetto")(nome)) + "&body=" + encodeURIComponent(t("mail.testo")(nome));
     d.classList.add("aperto");
     document.body.style.overflow = "hidden";
