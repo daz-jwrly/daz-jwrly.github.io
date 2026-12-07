@@ -434,6 +434,7 @@
      mostra la nota "abb.onda" e, cliccata, apre il prodotto con quella foto principale.
      Nomi, descrizione breve (sotto il nome nella griglia) e testo
      (nella scheda aperta) sono in tre lingue: it, en, pt.
+     "nascosto: true" toglie il pezzo dal sito senza cancellarlo (basta rimuoverlo per rimetterlo).
      "racconto" (facoltativo) è un paragrafo in più sotto la descrizione breve.
      ============================================================ */
   const prodotti = [
@@ -455,25 +456,25 @@
       testo: { it: "Anello aperto con onda rigata e piccola sfera.",
                en: "An open ring with a ridged wave and a small sphere.",
                pt: "Anel aberto com onda frisada e pequena esfera." } },
-    { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-nastro.jpg",
+    { tipo: "orecchini", collezione: "bianco", prezzo: 42, nascosto: true, foto: "orecchini-nastro.jpg",
       breve: { it: "Nastro piegato come tessuto", en: "A ribbon folded like fabric", pt: "Fita dobrada como tecido" },
       nome:  { it: "Orecchini Nastro", en: "Nastro Earrings", pt: "Brincos Nastro" },
       testo: { it: "Un nastro rigato che si piega e ricade, come tessuto.",
                en: "A ridged ribbon that folds and falls, like fabric.",
                pt: "Uma fita frisada que se dobra e cai, como tecido." } },
-    { tipo: "collane", collezione: "bianco", prezzo: 58, foto: "collana-nastro.jpg",
+    { tipo: "collane", collezione: "bianco", prezzo: 58, nascosto: true, foto: "collana-nastro.jpg",
       breve: { it: "Nastro attorcigliato su cordino nero", en: "Twisted ribbon on a black cord", pt: "Fita torcida em cordão preto" },
       nome:  { it: "Collana Nastro", en: "Nastro Necklace", pt: "Colar Nastro" },
       testo: { it: "Un lungo nastro rigato attorcigliato su cordino nero. Il pezzo che si nota.",
                en: "A long ridged ribbon twisted on a black cord. The piece that gets noticed.",
                pt: "Uma longa fita frisada torcida sobre cordão preto. A peça que chama atenção." } },
-    { tipo: "collane", collezione: "bianco", prezzo: 52, foto: "collana-arco.jpg",
+    { tipo: "collane", collezione: "bianco", prezzo: 52, nascosto: true, foto: "collana-arco.jpg",
       breve: { it: "Arco bianco su cordino nero", en: "White arc on a black cord", pt: "Arco branco em cordão preto" },
       nome:  { it: "Collana Arco", en: "Arco Necklace", pt: "Colar Arco" },
       testo: { it: "Un arco bianco morbido su cordino nero, pulito e deciso.",
                en: "A soft white arc on a black cord, clean and bold.",
                pt: "Um arco branco e suave sobre cordão preto, limpo e marcante." } },
-    { tipo: "anelli", collezione: "bianco", prezzo: 32, foto: "anello-sfere.jpg",
+    { tipo: "anelli", collezione: "bianco", prezzo: 32, nascosto: true, foto: "anello-sfere.jpg",
       breve: { it: "Una sfera bianca, una nera", en: "One white sphere, one black", pt: "Uma esfera branca, uma preta" },
       nome:  { it: "Anello Due Sfere", en: "Due Sfere Ring", pt: "Anel Due Sfere" },
       testo: { it: "Anello aperto con due sfere, bianca e nera, che si guardano.",
@@ -714,7 +715,9 @@
   const griglia = document.getElementById("griglia");
   function disegnaGriglia() {
     griglia.innerHTML = "";
+    document.querySelectorAll("[data-filtro]").forEach(f => f.hidden = f.dataset.filtro !== "tutti" && !prodotti.some(p => !p.nascosto && p.tipo === f.dataset.filtro));
     prodotti.forEach((p, i) => {
+      if (p.nascosto) return;
       const v = document.createElement("div");
       v.className = "voce"; v.dataset.tipo = p.tipo;
       const b = document.createElement("button");
@@ -827,7 +830,7 @@
       "@graph": [
         { "@type": "Organization", name: "DAZ Jwrly", url: sito, logo: sito + "logo.png",
           email: "daz.jwrly@gmail.com", sameAs: ["https://www.instagram.com/daz.jwrly/"] },
-        ...prodotti.map(p => ({
+        ...prodotti.filter(p => !p.nascosto).map(p => ({
           "@type": "Product", name: p.nome[lingua], description: p.testo[lingua],
           image: sito + p.foto, brand: marchio, category: t("f." + p.tipo),
           offers: { "@type": "Offer", price: p.prezzo, priceCurrency: "EUR", url: sito + (lingua === "it" ? "" : "?lang=" + lingua) }
