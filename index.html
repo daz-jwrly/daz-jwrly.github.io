@@ -185,7 +185,12 @@
   .dettaglio.aperto{display:flex}
   .dettaglio .pannello{background:var(--bianco);max-width:920px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);position:relative}
   .dettaglio .galleria{position:relative;align-self:start;min-width:0}
-  .dettaglio .galleria>img{display:block;width:100%;object-fit:contain;aspect-ratio:1/1;background:var(--grigio-chiaro)}
+  .dettaglio .scena{position:relative}
+  .dettaglio .scena img{display:block;width:100%;object-fit:contain;aspect-ratio:1/1;background:var(--grigio-chiaro)}
+  .dettaglio .scena img.link{cursor:pointer}
+  .dettaglio .abbina{display:block;padding:12px 16px;background:var(--bianco);border-bottom:1px solid var(--grigio-chiaro);color:var(--nero);text-decoration:none;font-size:.92rem;line-height:1.4;text-align:center}
+  .dettaglio .abbina strong{display:block;font-weight:500;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+  .dettaglio .abbina[hidden]{display:none}
   .dettaglio .miniature{display:flex;gap:8px;padding:10px;background:var(--bianco);overflow-x:auto}
   .dettaglio .miniature[hidden]{display:none}
   .dettaglio .miniature button{flex:none;width:64px;height:64px;padding:0;border:1px solid transparent;cursor:pointer;background:var(--grigio-chiaro);opacity:.55;transition:.2s}
@@ -396,7 +401,7 @@
   <div class="pannello">
     <button class="chiudi" aria-label="Chiudi" data-t-aria="d.chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <div class="galleria">
-      <img id="d-foto" alt="">
+      <div class="scena"><img id="d-foto" alt=""><a class="abbina" id="d-abbina" href="#" hidden></a></div>
       <button class="freccia prec" hidden aria-label="Foto precedente" data-t-aria="d.prec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="freccia succ" hidden aria-label="Foto successiva" data-t-aria="d.succ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="miniature" id="d-miniature" hidden></div>
@@ -424,16 +429,24 @@
      "da: true" mostra "da € 28" (prezzo di partenza).
      "unico: true" mostra l'etichetta "Pezzo unico" sulla foto.
      "altre: [...]" aggiunge altre foto, sfogliabili nella scheda aperta.
+     Una foto scritta come { f: "foto.jpg", vai: "anello-onda.jpg", nota: "abb.onda" }
+     mostra la nota "abb.onda" e, cliccata, apre il prodotto con quella foto principale.
      Nomi, descrizione breve (sotto il nome nella griglia) e testo
      (nella scheda aperta) sono in tre lingue: it, en, pt.
      ============================================================ */
   const prodotti = [
-    { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-onda-fronte.jpg", altre: ["orecchini-onda-modella.jpg", "orecchini-onda-ispirazione.jpg", "orecchini-onda-sabbia-fronte.jpg", "orecchini-onda-sabbia-lato.jpg", "orecchini-onda-sabbia-viste.jpg", "orecchini-onda-retro.jpg", "orecchini-onda-scatola-1.jpg", "orecchini-onda-scatola-2.jpg", "orecchini-onda-scatola-3.jpg", "orecchini-onda-scatola-4.jpg", "orecchini-onda-scatola-5.jpg", "orecchini-onda-scatola-6.jpg", "orecchini-onda-scatola-7.jpg", "orecchini-onda-scatola-8.jpg", "cartella-colori.jpg"],
+    { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-onda-fronte.jpg", altre: ["orecchini-onda-modella.jpg", "orecchini-onda-ispirazione.jpg", "orecchini-onda-sabbia-fronte.jpg", "orecchini-onda-sabbia-lato.jpg", "orecchini-onda-sabbia-viste.jpg", "orecchini-onda-retro.jpg", { f: "orecchini-onda-abbinamento.jpg", vai: "anello-onda.jpg", nota: "abb.onda" }, "orecchini-onda-scatola-1.jpg", "orecchini-onda-scatola-2.jpg", "orecchini-onda-scatola-3.jpg", "orecchini-onda-scatola-4.jpg", "orecchini-onda-scatola-5.jpg", "orecchini-onda-scatola-6.jpg", "orecchini-onda-scatola-7.jpg", "orecchini-onda-scatola-8.jpg", "cartella-colori.jpg"],
       breve: { it: "Onda rigata, in bianco o a colori", en: "Ridged wave, in white or color", pt: "Onda frisada, em branco ou em cores" },
       nome:  { it: "Orecchini Onda", en: "Onda Earrings", pt: "Brincos Onda" },
       testo: { it: "Un'onda rigata che segue il lobo, leggera e scultorea. Disponibile in bianco e in tutti i colori della cartella: scrivici per scegliere il tuo.",
                en: "A ridged wave that follows the earlobe, light and sculptural. Available in white and in every color on the chart: write to us to choose yours.",
                pt: "Uma onda frisada que acompanha o lóbulo, leve e escultural. Disponível em branco e em todas as cores da cartela: escreva para escolher a sua." } },
+    { tipo: "anelli", collezione: "bianco", prezzo: 36, foto: "anello-onda.jpg",
+      breve: { it: "Onda e sfera, anello aperto", en: "Wave and sphere, open ring", pt: "Onda e esfera, anel aberto" },
+      nome:  { it: "Anello Onda", en: "Onda Ring", pt: "Anel Onda" },
+      testo: { it: "Anello aperto con onda rigata e piccola sfera.",
+               en: "An open ring with a ridged wave and a small sphere.",
+               pt: "Anel aberto com onda frisada e pequena esfera." } },
     { tipo: "orecchini", collezione: "bianco", prezzo: 40, foto: "orecchini-disco.jpg",
       breve: { it: "Cerchio intagliato, essenziale", en: "Notched circle, pure and simple", pt: "Círculo recortado, essencial" },
       nome:  { it: "Orecchini Disco", en: "Disco Earrings", pt: "Brincos Disco" },
@@ -482,12 +495,6 @@
       testo: { it: "Un arco bianco morbido su cordino nero, pulito e deciso.",
                en: "A soft white arc on a black cord, clean and bold.",
                pt: "Um arco branco e suave sobre cordão preto, limpo e marcante." } },
-    { tipo: "anelli", collezione: "bianco", prezzo: 36, foto: "anello-onda.jpg",
-      breve: { it: "Onda e sfera, anello aperto", en: "Wave and sphere, open ring", pt: "Onda e esfera, anel aberto" },
-      nome:  { it: "Anello Onda", en: "Onda Ring", pt: "Anel Onda" },
-      testo: { it: "Anello aperto con onda rigata e piccola sfera.",
-               en: "An open ring with a ridged wave and a small sphere.",
-               pt: "Anel aberto com onda frisada e pequena esfera." } },
     { tipo: "anelli", collezione: "bianco", prezzo: 32, foto: "anello-sfere.jpg",
       breve: { it: "Una sfera bianca, una nera", en: "One white sphere, one black", pt: "Uma esfera branca, uma preta" },
       nome:  { it: "Anello Due Sfere", en: "Due Sfere Ring", pt: "Anel Due Sfere" },
@@ -558,6 +565,7 @@
       "cart.cura.2": "Si puliscono facilmente con acqua e sapone. Per una maggiore brillantezza, strofinali delicatamente con un panno di cotone morbido dopo il lavaggio.",
       "cart.cont.h": "Contatto",
       "d.prec": "Foto precedente",
+      "abb.onda": ["Con l'Anello Onda, la stessa onda dall'orecchio alla mano.", "Scopri l'anello →"],
       "d.succ": "Foto successiva",
       "foto": "foto",
       "footer": "© DAZ Jwrly · Gioielli artigianali fatti a mano",
@@ -622,6 +630,7 @@
       "cart.cura.2": "They clean easily with soap and water. For extra shine, gently rub them with a soft cotton cloth after washing.",
       "cart.cont.h": "Contact",
       "d.prec": "Previous photo",
+      "abb.onda": ["With the Onda Ring, the same wave from ear to hand.", "Discover the ring →"],
       "d.succ": "Next photo",
       "foto": "photos",
       "footer": "© DAZ Jwrly · Handmade artisanal jewelry",
@@ -686,6 +695,7 @@
       "cart.cura.2": "Limpam-se facilmente com água e sabão. Para mais brilho, esfregue-as delicadamente com um pano de algodão macio depois de lavar.",
       "cart.cont.h": "Contato",
       "d.prec": "Foto anterior",
+      "abb.onda": ["Com o Anel Onda, a mesma onda da orelha à mão.", "Conheça o anel →"],
       "d.succ": "Próxima foto",
       "foto": "fotos",
       "footer": "© DAZ Jwrly · Joias artesanais feitas à mão",
@@ -769,7 +779,7 @@
   document.querySelectorAll(".lingue button").forEach(b => b.addEventListener("click", () => impostaLingua(b.dataset.lingua)));
 
   const d = document.getElementById("dettaglio");
-  function apri(i) {
+  function apri(i, daScheda) {
     const p = prodotti[i], nome = p.nome[lingua];
     mostraFoto([p.foto, ...(p.altre || [])], nome);
     document.getElementById("d-nome").textContent = nome;
@@ -781,20 +791,31 @@
     document.getElementById("d-email").href = "mailto:daz.jwrly@gmail.com?subject=" + encodeURIComponent(t("mail.oggetto")(nome)) + "&body=" + encodeURIComponent(t("mail.testo")(nome));
     d.classList.add("aperto");
     document.body.style.overflow = "hidden";
-    history.pushState({ scheda: true }, "");
+    d.querySelector(".pannello").scrollTop = 0;
+    if (!daScheda) history.pushState({ scheda: true }, "");
   }
   let fotoScheda = [], fotoIndice = 0;
   const dFoto = document.getElementById("d-foto"), dMini = document.getElementById("d-miniature");
+  const dAbbina = document.getElementById("d-abbina");
+  const fileFoto = f => typeof f === "string" ? f : f.f;
+  function vaiAbbinato() { const f = fotoScheda[fotoIndice], i = f && f.vai ? prodotti.findIndex(p => p.foto === f.vai) : -1; if (i >= 0) apri(i, true); }
+  dAbbina.addEventListener("click", e => { e.preventDefault(); vaiAbbinato(); });
+  dFoto.addEventListener("click", vaiAbbinato);
   function vaiFoto(n) {
     fotoIndice = (n + fotoScheda.length) % fotoScheda.length;
-    dFoto.src = fotoScheda[fotoIndice];
+    const f = fotoScheda[fotoIndice];
+    dFoto.src = fileFoto(f);
+    const link = typeof f === "object" && f.vai;
+    dFoto.classList.toggle("link", !!link);
+    dAbbina.hidden = !link;
+    if (link) { const [frase, invito] = t(f.nota); dAbbina.innerHTML = frase + "<strong>" + invito + "</strong>"; }
     dMini.querySelectorAll("button").forEach((b, i) => b.classList.toggle("attiva", i === fotoIndice));
   }
   function mostraFoto(lista, nome) {
     fotoScheda = lista; dFoto.alt = nome;
     const piu = lista.length > 1;
     dMini.hidden = !piu; d.querySelectorAll(".freccia").forEach(f => f.hidden = !piu);
-    dMini.innerHTML = piu ? lista.map((f, i) => `<button aria-label="${nome} ${i + 1}"><img src="${f}" alt=""></button>`).join("") : "";
+    dMini.innerHTML = piu ? lista.map((f, i) => `<button aria-label="${nome} ${i + 1}"><img src="${fileFoto(f)}" alt=""></button>`).join("") : "";
     dMini.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => vaiFoto(i)));
     vaiFoto(0);
   }
