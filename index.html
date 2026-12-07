@@ -185,10 +185,10 @@
   .dettaglio.aperto{display:flex}
   .dettaglio .pannello{background:var(--bianco);max-width:920px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.1fr 1fr;position:relative}
   .dettaglio .galleria{position:relative;align-self:start}
-  .dettaglio .galleria>img{display:block;width:100%;object-fit:cover;aspect-ratio:1/1}
-  .dettaglio .miniature{display:flex;gap:8px;padding:10px;background:var(--bianco)}
+  .dettaglio .galleria>img{display:block;width:100%;object-fit:contain;aspect-ratio:1/1;background:var(--grigio-chiaro)}
+  .dettaglio .miniature{display:flex;gap:8px;padding:10px;background:var(--bianco);overflow-x:auto}
   .dettaglio .miniature[hidden]{display:none}
-  .dettaglio .miniature button{width:64px;height:64px;padding:0;border:1px solid transparent;cursor:pointer;background:var(--grigio-chiaro);opacity:.55;transition:.2s}
+  .dettaglio .miniature button{flex:none;width:64px;height:64px;padding:0;border:1px solid transparent;cursor:pointer;background:var(--grigio-chiaro);opacity:.55;transition:.2s}
   .dettaglio .miniature button.attiva,.dettaglio .miniature button:hover{opacity:1;border-color:var(--nero)}
   .dettaglio .miniature img{width:100%;height:100%;object-fit:cover;display:block}
   .dettaglio .freccia{position:absolute;top:calc(50% - 21px);width:42px;height:42px;border-radius:50%;border:0;background:rgba(251,250,248,.88);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--nero);padding:0}
@@ -428,7 +428,7 @@
      (nella scheda aperta) sono in tre lingue: it, en, pt.
      ============================================================ */
   const prodotti = [
-    { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-onda-fronte.jpg", altre: ["orecchini-onda-modella.jpg"],
+    { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-onda-fronte.jpg", altre: ["orecchini-onda-modella.jpg", "orecchini-onda-sabbia-fronte.jpg", "orecchini-onda-sabbia-lato.jpg", "orecchini-onda-sabbia-viste.jpg"],
       breve: { it: "Onda rigata, leggera sul lobo", en: "Ridged wave, light on the ear", pt: "Onda frisada, leve na orelha" },
       nome:  { it: "Orecchini Onda", en: "Onda Earrings", pt: "Brincos Onda" },
       testo: { it: "Un'onda rigata che segue il lobo, leggera e scultorea.",
