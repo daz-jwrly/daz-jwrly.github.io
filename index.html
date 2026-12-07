@@ -102,6 +102,7 @@
   .scheda .vedi{position:absolute;left:0;right:0;bottom:0;padding:12px;text-align:center;background:rgba(251,250,248,.92);font-family:var(--sans);font-weight:300;text-transform:uppercase;letter-spacing:.18em;font-size:.64rem;transform:translateY(100%);transition:transform .3s}
   .scheda:hover .vedi,.scheda:focus-visible .vedi{transform:none}
   .scheda .nome{display:block;font-family:var(--serif-titoli);font-weight:500;font-size:1.08rem;margin-top:14px;line-height:1.3}
+  .scheda .racconto{display:block;margin-top:8px;font-size:.92rem;color:#55524d;line-height:1.45}
   .scheda .breve{display:block;margin-top:3px;font-style:italic;font-size:.98rem;color:#55524d;line-height:1.35}
   .scheda .collezione-nome{display:block;margin-top:6px}
   .scheda .prezzo{display:block;margin-top:6px;font-family:var(--sans);font-weight:400;font-size:.9rem;letter-spacing:.04em}
@@ -433,10 +434,14 @@
      mostra la nota "abb.onda" e, cliccata, apre il prodotto con quella foto principale.
      Nomi, descrizione breve (sotto il nome nella griglia) e testo
      (nella scheda aperta) sono in tre lingue: it, en, pt.
+     "racconto" (facoltativo) è un paragrafo in più sotto la descrizione breve.
      ============================================================ */
   const prodotti = [
     { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-onda-fronte.jpg", altre: ["orecchini-onda-modella.jpg", "orecchini-onda-ispirazione.jpg", "orecchini-onda-sabbia-fronte.jpg", "orecchini-onda-sabbia-lato.jpg", "orecchini-onda-sabbia-viste.jpg", "orecchini-onda-retro.jpg", { f: "orecchini-onda-abbinamento.jpg", vai: "anello-onda.jpg", nota: "abb.onda" }, "orecchini-onda-scatola-1.jpg", "orecchini-onda-scatola-2.jpg", "orecchini-onda-scatola-3.jpg", "orecchini-onda-scatola-4.jpg", "orecchini-onda-scatola-5.jpg", "orecchini-onda-scatola-6.jpg", "orecchini-onda-scatola-7.jpg", "orecchini-onda-scatola-8.jpg", "cartella-colori.jpg"],
       breve: { it: "Onda rigata, in bianco o a colori", en: "Ridged wave, in white or color", pt: "Onda frisada, em branco ou em cores" },
+      racconto: { it: "Nascono dalle dune: il sole che scalda la sabbia, il vento che la disegna in curve lente. Perno in acciaio ipoallergenico, su richiesta montati su argento.",
+                  en: "Born from the dunes: the sun warming the sand, the wind shaping it into slow curves. Hypoallergenic steel post; silver mounting available on request.",
+                  pt: "Nascem das dunas: o sol que aquece a areia, o vento que a desenha em curvas lentas. Pino em aço hipoalergênico; sob encomenda, montagem em prata." },
       nome:  { it: "Orecchini Onda", en: "Onda Earrings", pt: "Brincos Onda" },
       testo: { it: "Un'onda rigata che segue il lobo, leggera e scultorea. Disponibile in bianco e in tutti i colori della cartella: scrivici per scegliere il tuo.",
                en: "A ridged wave that follows the earlobe, light and sculptural. Available in white and in every color on the chart: write to us to choose yours.",
@@ -709,7 +714,7 @@
       const b = document.createElement("button");
       b.className = "scheda";
       b.innerHTML = `<span class="foto"><img src="${p.foto}" alt="${p.nome[lingua]}" loading="lazy">${p.unico ? `<span class="unico">${t("unico")}</span>` : ""}${p.altre && p.altre.length ? `<span class="piu">${p.altre.length + 1} ${t("foto")}</span>` : ""}<span class="vedi">${t("vedi")}</span></span>
-        <span class="nome">${p.nome[lingua]}</span><span class="breve">${p.breve[lingua]}</span><span class="etichetta collezione-nome">${collezioni[p.collezione][lingua]}</span><span class="prezzo">${prezzo(p)}</span>`;
+        <span class="nome">${p.nome[lingua]}</span><span class="breve">${p.breve[lingua]}</span>${p.racconto ? `<span class="racconto">${p.racconto[lingua]}</span>` : ""}<span class="etichetta collezione-nome">${collezioni[p.collezione][lingua]}</span><span class="prezzo">${prezzo(p)}</span>`;
       b.addEventListener("click", () => apri(i));
       const o = document.createElement("a");
       o.className = "ordina"; o.href = linkOrdine(p); o.target = "_blank"; o.rel = "noopener";
