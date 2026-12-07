@@ -183,8 +183,8 @@
   /* scheda prodotto aperta */
   .dettaglio{position:fixed;inset:0;background:rgba(20,20,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
   .dettaglio.aperto{display:flex}
-  .dettaglio .pannello{background:var(--bianco);max-width:920px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.1fr 1fr;position:relative}
-  .dettaglio .galleria{position:relative;align-self:start}
+  .dettaglio .pannello{background:var(--bianco);max-width:920px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);position:relative}
+  .dettaglio .galleria{position:relative;align-self:start;min-width:0}
   .dettaglio .galleria>img{display:block;width:100%;object-fit:contain;aspect-ratio:1/1;background:var(--grigio-chiaro)}
   .dettaglio .miniature{display:flex;gap:8px;padding:10px;background:var(--bianco);overflow-x:auto}
   .dettaglio .miniature[hidden]{display:none}
@@ -208,7 +208,7 @@
   .dettaglio .chiudi:hover{background:var(--nero);color:var(--bianco)}
   .dettaglio .torna{margin-top:18px;background:none;border:0;cursor:pointer;font-family:var(--sans);font-weight:300;text-transform:uppercase;letter-spacing:.18em;font-size:.66rem;color:var(--grigio);text-decoration:underline;text-underline-offset:5px;align-self:flex-start;padding:4px 0}
   .dettaglio .torna:hover{color:var(--nero)}
-  @media (max-width:720px){ .dettaglio .pannello{grid-template-columns:1fr} .dettaglio .info{padding:28px 22px} }
+  @media (max-width:720px){ .dettaglio .pannello{grid-template-columns:minmax(0,1fr)} .dettaglio .info{padding:28px 22px} }
 </style>
 </head>
 <body>
@@ -428,7 +428,7 @@
      (nella scheda aperta) sono in tre lingue: it, en, pt.
      ============================================================ */
   const prodotti = [
-    { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-onda-fronte.jpg", altre: ["orecchini-onda-modella.jpg", "orecchini-onda-sabbia-fronte.jpg", "orecchini-onda-sabbia-lato.jpg", "orecchini-onda-sabbia-viste.jpg"],
+    { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-onda-fronte.jpg", altre: ["orecchini-onda-modella.jpg", "orecchini-onda-sabbia-fronte.jpg", "orecchini-onda-sabbia-lato.jpg", "orecchini-onda-sabbia-viste.jpg", "orecchini-onda-scatola-1.jpg", "orecchini-onda-scatola-2.jpg", "orecchini-onda-scatola-3.jpg", "orecchini-onda-scatola-4.jpg", "orecchini-onda-scatola-5.jpg", "orecchini-onda-scatola-6.jpg", "orecchini-onda-scatola-7.jpg", "orecchini-onda-scatola-8.jpg", "cartella-colori.jpg"],
       breve: { it: "Onda rigata, leggera sul lobo", en: "Ridged wave, light on the ear", pt: "Onda frisada, leve na orelha" },
       nome:  { it: "Orecchini Onda", en: "Onda Earrings", pt: "Brincos Onda" },
       testo: { it: "Un'onda rigata che segue il lobo, leggera e scultorea.",
