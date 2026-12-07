@@ -184,7 +184,18 @@
   .dettaglio{position:fixed;inset:0;background:rgba(20,20,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
   .dettaglio.aperto{display:flex}
   .dettaglio .pannello{background:var(--bianco);max-width:920px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.1fr 1fr;position:relative}
-  .dettaglio .pannello img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+  .dettaglio .galleria{position:relative;align-self:start}
+  .dettaglio .galleria>img{display:block;width:100%;object-fit:cover;aspect-ratio:1/1}
+  .dettaglio .miniature{display:flex;gap:8px;padding:10px;background:var(--bianco)}
+  .dettaglio .miniature[hidden]{display:none}
+  .dettaglio .miniature button{width:64px;height:64px;padding:0;border:1px solid transparent;cursor:pointer;background:var(--grigio-chiaro);opacity:.55;transition:.2s}
+  .dettaglio .miniature button.attiva,.dettaglio .miniature button:hover{opacity:1;border-color:var(--nero)}
+  .dettaglio .miniature img{width:100%;height:100%;object-fit:cover;display:block}
+  .dettaglio .freccia{position:absolute;top:calc(50% - 21px);width:42px;height:42px;border-radius:50%;border:0;background:rgba(251,250,248,.88);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--nero);padding:0}
+  .dettaglio .freccia svg{width:18px;height:18px}
+  .dettaglio .freccia.prec{left:10px} .dettaglio .freccia.succ{right:10px}
+  .dettaglio .freccia[hidden]{display:none}
+  .scheda .piu{position:absolute;right:10px;top:10px;background:var(--bianco);padding:4px 8px;font-family:var(--sans);font-size:.6rem;letter-spacing:.12em}
   .dettaglio .info{padding:44px 36px;display:flex;flex-direction:column;justify-content:center}
   .dettaglio h3{font-family:var(--serif-titoli);font-weight:500;font-size:1.9rem;line-height:1.2;margin:10px 0 8px}
   .dettaglio .prezzo{font-family:var(--sans);font-size:1.05rem;margin-bottom:20px}
@@ -384,7 +395,12 @@
 <div class="dettaglio" id="dettaglio" role="dialog" aria-modal="true" aria-labelledby="d-nome">
   <div class="pannello">
     <button class="chiudi" aria-label="Chiudi" data-t-aria="d.chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <img id="d-foto" alt="">
+    <div class="galleria">
+      <img id="d-foto" alt="">
+      <button class="freccia prec" hidden aria-label="Foto precedente" data-t-aria="d.prec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="freccia succ" hidden aria-label="Foto successiva" data-t-aria="d.succ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="miniature" id="d-miniature" hidden></div>
+    </div>
     <div class="info">
       <span class="unico" id="d-unico" hidden data-t="unico">Pezzo unico</span>
       <span class="etichetta" id="d-collezione"></span>
@@ -407,11 +423,12 @@
      Per cambiare un prezzo: modifica il numero dopo "prezzo".
      "da: true" mostra "da € 28" (prezzo di partenza).
      "unico: true" mostra l'etichetta "Pezzo unico" sulla foto.
+     "altre: [...]" aggiunge altre foto, sfogliabili nella scheda aperta.
      Nomi, descrizione breve (sotto il nome nella griglia) e testo
      (nella scheda aperta) sono in tre lingue: it, en, pt.
      ============================================================ */
   const prodotti = [
-    { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-onda-modella.jpg",
+    { tipo: "orecchini", collezione: "bianco", prezzo: 42, foto: "orecchini-onda-modella.jpg", altre: ["orecchini-onda-fronte.jpg"],
       breve: { it: "Onda rigata, leggera sul lobo", en: "Ridged wave, light on the ear", pt: "Onda frisada, leve na orelha" },
       nome:  { it: "Orecchini Onda", en: "Onda Earrings", pt: "Brincos Onda" },
       testo: { it: "Un'onda rigata che segue il lobo, leggera e scultorea.",
@@ -540,6 +557,9 @@
       "cart.cura.1": "Evita il contatto con trucco, profumo e lacca per capelli prima di indossarli e non esporli a fonti di calore, alla luce solare prolungata o all'acqua (doccia o piscina).",
       "cart.cura.2": "Si puliscono facilmente con acqua e sapone. Per una maggiore brillantezza, strofinali delicatamente con un panno di cotone morbido dopo il lavaggio.",
       "cart.cont.h": "Contatto",
+      "d.prec": "Foto precedente",
+      "d.succ": "Foto successiva",
+      "foto": "foto",
       "footer": "© DAZ Jwrly · Gioielli artigianali fatti a mano",
       "ordina": "Ordina su WhatsApp", "ordina.breve": "Ordina",
       "wa.testo": (n, p) => "Ciao! Vorrei ordinare il pezzo «" + n + "» (" + p + "). È disponibile?",
@@ -601,6 +621,9 @@
       "cart.cura.1": "Avoid contact with makeup, perfume and hairspray before wearing them, and keep them away from heat, prolonged sunlight and water (shower or pool).",
       "cart.cura.2": "They clean easily with soap and water. For extra shine, gently rub them with a soft cotton cloth after washing.",
       "cart.cont.h": "Contact",
+      "d.prec": "Previous photo",
+      "d.succ": "Next photo",
+      "foto": "photos",
       "footer": "© DAZ Jwrly · Handmade artisanal jewelry",
       "ordina": "Order on WhatsApp", "ordina.breve": "Order",
       "wa.testo": (n, p) => "Hello! I'd like to order the piece “" + n + "” (" + p + "). Is it available?",
@@ -662,6 +685,9 @@
       "cart.cura.1": "Evite o contato com maquiagem, perfume e laquê antes de usá-las e não as exponha a fontes de calor, à luz solar prolongada ou à água (chuveiro ou piscina).",
       "cart.cura.2": "Limpam-se facilmente com água e sabão. Para mais brilho, esfregue-as delicadamente com um pano de algodão macio depois de lavar.",
       "cart.cont.h": "Contato",
+      "d.prec": "Foto anterior",
+      "d.succ": "Próxima foto",
+      "foto": "fotos",
       "footer": "© DAZ Jwrly · Joias artesanais feitas à mão",
       "ordina": "Pedir pelo WhatsApp", "ordina.breve": "Pedir",
       "wa.testo": (n, p) => "Olá! Gostaria de pedir a peça “" + n + "” (" + p + "). Está disponível?",
@@ -702,7 +728,7 @@
       v.className = "voce"; v.dataset.tipo = p.tipo;
       const b = document.createElement("button");
       b.className = "scheda";
-      b.innerHTML = `<span class="foto"><img src="${p.foto}" alt="${p.nome[lingua]}" loading="lazy">${p.unico ? `<span class="unico">${t("unico")}</span>` : ""}<span class="vedi">${t("vedi")}</span></span>
+      b.innerHTML = `<span class="foto"><img src="${p.foto}" alt="${p.nome[lingua]}" loading="lazy">${p.unico ? `<span class="unico">${t("unico")}</span>` : ""}${p.altre && p.altre.length ? `<span class="piu">${p.altre.length + 1} ${t("foto")}</span>` : ""}<span class="vedi">${t("vedi")}</span></span>
         <span class="nome">${p.nome[lingua]}</span><span class="breve">${p.breve[lingua]}</span><span class="etichetta collezione-nome">${collezioni[p.collezione][lingua]}</span><span class="prezzo">${prezzo(p)}</span>`;
       b.addEventListener("click", () => apri(i));
       const o = document.createElement("a");
@@ -745,8 +771,7 @@
   const d = document.getElementById("dettaglio");
   function apri(i) {
     const p = prodotti[i], nome = p.nome[lingua];
-    document.getElementById("d-foto").src = p.foto;
-    document.getElementById("d-foto").alt = nome;
+    mostraFoto([p.foto, ...(p.altre || [])], nome);
     document.getElementById("d-nome").textContent = nome;
     document.getElementById("d-collezione").textContent = t("collezione")(collezioni[p.collezione][lingua]);
     document.getElementById("d-prezzo").textContent = prezzo(p);
@@ -758,6 +783,27 @@
     document.body.style.overflow = "hidden";
     history.pushState({ scheda: true }, "");
   }
+  let fotoScheda = [], fotoIndice = 0;
+  const dFoto = document.getElementById("d-foto"), dMini = document.getElementById("d-miniature");
+  function vaiFoto(n) {
+    fotoIndice = (n + fotoScheda.length) % fotoScheda.length;
+    dFoto.src = fotoScheda[fotoIndice];
+    dMini.querySelectorAll("button").forEach((b, i) => b.classList.toggle("attiva", i === fotoIndice));
+  }
+  function mostraFoto(lista, nome) {
+    fotoScheda = lista; dFoto.alt = nome;
+    const piu = lista.length > 1;
+    dMini.hidden = !piu; d.querySelectorAll(".freccia").forEach(f => f.hidden = !piu);
+    dMini.innerHTML = piu ? lista.map((f, i) => `<button aria-label="${nome} ${i + 1}"><img src="${f}" alt=""></button>`).join("") : "";
+    dMini.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => vaiFoto(i)));
+    vaiFoto(0);
+  }
+  d.querySelector(".freccia.prec").addEventListener("click", () => vaiFoto(fotoIndice - 1));
+  d.querySelector(".freccia.succ").addEventListener("click", () => vaiFoto(fotoIndice + 1));
+  let xInizio = null;
+  dFoto.addEventListener("touchstart", e => { xInizio = e.touches[0].clientX; }, { passive: true });
+  dFoto.addEventListener("touchend", e => { if (xInizio === null || fotoScheda.length < 2) return; const dx = e.changedTouches[0].clientX - xInizio; if (Math.abs(dx) > 40) vaiFoto(fotoIndice + (dx < 0 ? 1 : -1)); xInizio = null; });
+
   function chiudi(daIndietro) {
     if (!d.classList.contains("aperto")) return;
     d.classList.remove("aperto");
